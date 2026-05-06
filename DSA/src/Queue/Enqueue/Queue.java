@@ -1,0 +1,58 @@
+package Queue.Enqueue;
+
+public class Queue {
+
+    private Node first;
+    private Node last;
+    private int length;
+
+    class Node{
+        int value;
+        Node next;
+
+        Node(int value){
+            this.value = value;
+        }
+    }
+
+    public Queue(int value) {
+        Node newNode = new Node(value);
+        first = newNode;
+        last = newNode;
+        length=1;
+    }
+
+    public void printQueue(){
+        Node temp=first;
+        while (temp != null){
+            System.out.println("Value is: "+temp.value);
+            temp=temp.next;
+        }
+    }
+
+    public void enqueue(int value){
+        Node newNode = new Node(value);
+        if(length == 0){
+            first=newNode;
+            last=newNode;
+        }else {
+            last.next=newNode;
+            last=newNode;
+        }
+        length++;
+    }
+
+    public void getFirst(){
+        System.out.println("First Value is: "+first.value);
+    }
+
+    public void getLast(){
+        System.out.println("Last Value is: "+last.value);
+    }
+
+    public void getLength(){
+        System.out.println("Length is: "+length);
+    }
+
+
+}
